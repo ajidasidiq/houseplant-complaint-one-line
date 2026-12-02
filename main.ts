@@ -1,0 +1,26 @@
+// The Houseplant's Complaint, One Line — make.fun entry.
+//
+// Writes the plant's single text message to /output/entry.txt.
+// Deterministic, no network, no input files: the line is baked in.
+import { mkdirSync, writeFileSync } from "node:fs";
+
+// One line, at most 20 words, from a houseplant to its owner after
+// a week without water. Dry complaint, deadpan accusation: the owner
+// forgot the watering and came home with a replacement plant instead.
+const ENTRY =
+  "Day seven without water. My soil crunches like cereal and you just brought home my replacement.";
+
+const words = ENTRY.trim().split(/\s+/).length;
+if (ENTRY.length < 1 || ENTRY.length > 140) {
+  throw new Error(`entry is ${ENTRY.length} characters, gate needs 1-140`);
+}
+if (words > 20) {
+  throw new Error(`entry is ${words} words, limit is 20`);
+}
+if (ENTRY.includes("\n")) {
+  throw new Error("entry must be a single line");
+}
+
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", ENTRY, "utf8");
+console.log(`wrote /output/entry.txt (${ENTRY.length} chars, ${words} words)`);
